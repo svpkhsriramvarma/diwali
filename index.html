@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diwali Surprise</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #0c0c2e, #1a1a4a);
+            color: #fff;
+            min-height: 100vh;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            position: relative;
+        }
+
+        .container {
+            max-width: 800px;
+            width: 100%;
+            text-align: center;
+            z-index: 10;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px 30px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 215, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .container::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,215,0,0.1) 0%, transparent 70%);
+            z-index: -1;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+            background: linear-gradient(45deg, #ff9933, #ffcc00, #ff6600);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 5px 15px rgba(255, 153, 51, 0.3);
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: #e6e6ff;
+            margin-bottom: 40px;
+            font-weight: 300;
+        }
+
+        .name-input {
+            margin: 30px 0;
+        }
+
+        input {
+            padding: 16px 25px;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 50px;
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.9);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            margin-bottom: 20px;
+        }
+
+        input:focus {
+            outline: none;
+            transform: scale(1.02);
+            box-shadow: 0 8px 25px rgba(255, 204, 0, 0.3);
+        }
+
+        button {
+            padding: 16px 40px;
+            font-size: 1.1rem;
+            background: linear-gradient(45deg, #ff9933, #ffcc00);
+            color: #1a1a4a;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            box-shadow: 0 5px 15px rgba(255, 153, 51, 0.4);
+            margin-top: 10px;
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 153, 51, 0.6);
+        }
+
+        .diwali-wish {
+            display: none;
+            margin-top: 30px;
+            animation: fadeIn 1.5s ease;
+        }
+
+        .diwali-wish h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, #ffcc00, #ff9933);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .diwali-wish p {
+            font-size: 1.3rem;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            color: #e6e6ff;
+        }
+
+        .lamp-container {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+
+        .lamp {
+            width: 80px;
+            height: 100px;
+            position: relative;
+        }
+
+        .lamp-base {
+            width: 40px;
+            height: 15px;
+            background: #ff9933;
+            border-radius: 50%;
+            margin: 0 auto;
+        }
+
+        .lamp-body {
+            width: 60px;
+            height: 70px;
+            background: linear-gradient(135deg, #ffcc00, #ff9933);
+            border-radius: 50% 50% 40% 40%;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .lamp-flame {
+            width: 20px;
+            height: 40px;
+            background: linear-gradient(to top, rgba(255, 255, 255, 0) 0%, #ffcc00 50%, #ff6600 100%);
+            border-radius: 50% 50% 20% 20%;
+            margin: 0 auto;
+            position: relative;
+            top: -10px;
+            animation: flicker 1.5s infinite alternate;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes flicker {
+            0%, 100% { transform: scaleY(1) translateY(0); opacity: 0.8; }
+            50% { transform: scaleY(1.1) translateY(-5px); opacity: 1; }
+        }
+
+        /* Fireworks Canvas */
+        #fireworksCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Decorative elements */
+        .decoration {
+            position: absolute;
+            font-size: 2rem;
+            opacity: 0.7;
+            z-index: 5;
+            animation: float 6s infinite ease-in-out;
+        }
+
+        .decoration:nth-child(1) { top: 10%; left: 5%; animation-delay: 0s; }
+        .decoration:nth-child(2) { top: 15%; right: 7%; animation-delay: 1s; }
+        .decoration:nth-child(3) { bottom: 20%; left: 8%; animation-delay: 2s; }
+        .decoration:nth-child(4) { bottom: 15%; right: 10%; animation-delay: 3s; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(10deg); }
+        }
+
+        /* Responsive styles */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .diwali-wish h2 {
+                font-size: 2.2rem;
+            }
+            
+            .diwali-wish p {
+                font-size: 1.1rem;
+            }
+            
+            .container {
+                padding: 30px 20px;
+            }
+            
+            .lamp-container {
+                gap: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .diwali-wish h2 {
+                font-size: 1.8rem;
+            }
+            
+            .subtitle {
+                font-size: 1rem;
+            }
+            
+            input, button {
+                padding: 14px 20px;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Decorative elements -->
+    <div class="decoration">🪔</div>
+    <div class="decoration">✨</div>
+    <div class="decoration">🎆</div>
+    <div class="decoration">🌟</div>
+    
+    <div class="container">
+        <h1>Diwali Surprise</h1>
+        <p class="subtitle">Enter your name to receive a personalized Diwali wish</p>
+        
+        <div class="lamp-container">
+            <div class="lamp">
+                <div class="lamp-flame"></div>
+                <div class="lamp-body"></div>
+                <div class="lamp-base"></div>
+            </div>
+            <div class="lamp">
+                <div class="lamp-flame"></div>
+                <div class="lamp-body"></div>
+                <div class="lamp-base"></div>
+            </div>
+            <div class="lamp">
+                <div class="lamp-flame"></div>
+                <div class="lamp-body"></div>
+                <div class="lamp-base"></div>
+            </div>
+        </div>
+        
+        <div class="name-input">
+            <input type="text" id="userName" placeholder="Enter your name">
+            <br>
+            <button id="submitBtn">Get Diwali Surprise</button>
+        </div>
+        
+        <div class="diwali-wish" id="diwaliWish">
+            <h2>Happy Diwali, <span id="nameDisplay"></span>!</h2>
+            <p>May the divine light of Diwali fill your life with boundless joy, prosperity, and happiness. Wishing you and your family a sparkling festival of lights!</p>
+            
+            <div class="lamp-container">
+                <div class="lamp">
+                    <div class="lamp-flame"></div>
+                    <div class="lamp-body"></div>
+                    <div class="lamp-base"></div>
+                </div>
+                <div class="lamp">
+                    <div class="lamp-flame"></div>
+                    <div class="lamp-body"></div>
+                    <div class="lamp-base"></div>
+                </div>
+                <div class="lamp">
+                    <div class="lamp-flame"></div>
+                    <div class="lamp-body"></div>
+                    <div class="lamp-base"></div>
+                </div>
+            </div>
+            
+            <button id="resetBtn">Create Another Wish</button>
+        </div>
+    </div>
+    
+    <canvas id="fireworksCanvas"></canvas>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const userNameInput = document.getElementById('userName');
+            const submitBtn = document.getElementById('submitBtn');
+            const diwaliWish = document.getElementById('diwaliWish');
+            const nameDisplay = document.getElementById('nameDisplay');
+            const resetBtn = document.getElementById('resetBtn');
+            const canvas = document.getElementById('fireworksCanvas');
+            const ctx = canvas.getContext('2d');
+            
+            // Set canvas size
+            function resizeCanvas() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+            
+            resizeCanvas();
+            window.addEventListener('resize', resizeCanvas);
+            
+            // Fireworks variables
+            let fireworks = [];
+            let particles = [];
+            
+            // Firework class
+            class Firework {
+                constructor() {
+                    this.x = Math.random() * canvas.width;
+                    this.y = canvas.height;
+                    this.targetX = Math.random() * canvas.width;
+                    this.targetY = Math.random() * (canvas.height / 2);
+                    this.speed = 2 + Math.random() * 2;
+                    this.angle = Math.atan2(this.targetY - this.y, this.targetX - this.x);
+                    this.velocity = {
+                        x: Math.cos(this.angle) * this.speed,
+                        y: Math.sin(this.angle) * this.speed
+                    };
+                    this.color = `hsl(${Math.random() * 40 + 20}, 100%, 60%)`;
+                    this.radius = 3;
+                    this.exploded = false;
+                }
+                
+                update() {
+                    this.x += this.velocity.x;
+                    this.y += this.velocity.y;
+                    
+                    // Check if firework reached target
+                    const distance = Math.sqrt(
+                        Math.pow(this.targetX - this.x, 2) + 
+                        Math.pow(this.targetY - this.y, 2)
+                    );
+                    
+                    if (distance < 10 && !this.exploded) {
+                        this.explode();
+                    }
+                    
+                    // Draw firework
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                    ctx.fillStyle = this.color;
+                    ctx.fill();
+                    ctx.closePath();
+                }
+                
+                explode() {
+                    this.exploded = true;
+                    const particleCount = 80 + Math.floor(Math.random() * 50);
+                    
+                    for (let i = 0; i < particleCount; i++) {
+                        particles.push(new Particle(
+                            this.x, 
+                            this.y, 
+                            this.color
+                        ));
+                    }
+                }
+            }
+            
+            // Particle class
+            class Particle {
+                constructor(x, y, color) {
+                    this.x = x;
+                    this.y = y;
+                    this.color = color;
+                    this.velocity = {
+                        x: (Math.random() - 0.5) * 8,
+                        y: (Math.random() - 0.5) * 8
+                    };
+                    this.alpha = 1;
+                    this.decay = 0.015 + Math.random() * 0.01;
+                    this.radius = 1 + Math.random() * 2;
+                }
+                
+                update() {
+                    this.velocity.y += 0.05; // Gravity
+                    this.x += this.velocity.x;
+                    this.y += this.velocity.y;
+                    this.alpha -= this.decay;
+                    
+                    // Draw particle
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                    ctx.fillStyle = this.color.replace(')', `, ${this.alpha})`).replace('hsl', 'hsla');
+                    ctx.fill();
+                    ctx.closePath();
+                    
+                    return this.alpha > 0;
+                }
+            }
+            
+            // Animation loop
+            function animate() {
+                requestAnimationFrame(animate);
+                
+                // Clear canvas with fade effect
+                ctx.fillStyle = 'rgba(10, 10, 40, 0.1)';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                
+                // Create random fireworks
+                if (Math.random() < 0.03) {
+                    fireworks.push(new Firework());
+                }
+                
+                // Update fireworks
+                for (let i = fireworks.length - 1; i >= 0; i--) {
+                    fireworks[i].update();
+                    
+                    if (fireworks[i].exploded) {
+                        fireworks.splice(i, 1);
+                    }
+                }
+                
+                // Update particles
+                for (let i = particles.length - 1; i >= 0; i--) {
+                    if (!particles[i].update()) {
+                        particles.splice(i, 1);
+                    }
+                }
+            }
+            
+            // Start animation
+            animate();
+            
+            // Form submission
+            submitBtn.addEventListener('click', function() {
+                const userName = userNameInput.value.trim();
+                
+                if (userName === '') {
+                    alert('Please enter your name to receive your Diwali surprise!');
+                    return;
+                }
+                
+                // Display personalized Diwali wish
+                nameDisplay.textContent = userName;
+                diwaliWish.style.display = 'block';
+                
+                // Hide the input section
+                document.querySelector('.name-input').style.display = 'none';
+                
+                // Create celebration fireworks
+                for (let i = 0; i < 10; i++) {
+                    setTimeout(() => {
+                        fireworks.push(new Firework());
+                    }, i * 200);
+                }
+            });
+            
+            resetBtn.addEventListener('click', function() {
+                // Reset to initial state
+                diwaliWish.style.display = 'none';
+                document.querySelector('.name-input').style.display = 'block';
+                userNameInput.value = '';
+                userNameInput.focus();
+            });
+            
+            // Handle Enter key in input field
+            userNameInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    submitBtn.click();
+                }
+            });
+            
+            // Focus on input field when page loads
+            userNameInput.focus();
+        });
+    </script>
+</body>
+</html>
